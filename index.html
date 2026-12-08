@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suhail Chalil — Web developer &amp; creative technologist</title>
+<meta name="description" content="Portfolio of Suhail Chalil: cinematic websites and a live product, built from the first sketch to a site people use. Invito Bello, The Opus and Vael.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/suhail.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Loader: counts to 100 once, then lifts -->
+<div class="loader" data-loader aria-hidden="true">
+  <span class="loader-name">Suhail Chalil</span>
+  <span class="loader-count" data-loader-count>000</span>
+</div>
+
+<div class="cursor" data-cursor-dot aria-hidden="true"><span data-cursor-label></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Back to the top">S<i>C</i></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#designs">Designs</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <span class="status"><i></i>Open to work</span>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO: a photo in 3D, between two words ============ -->
+  <section class="hero" data-hero aria-label="Suhail Chalil">
+    <div class="hero-pin">
+      <div class="stage" data-stage>
+        <div class="rig" data-rig>
+          <div class="layer name name-back" style="--z:-180" aria-hidden="true"><span>Suhail</span></div>
+          <div class="layer figure-box depth" style="--z:-130"><div class="echo echo-blue" aria-hidden="true"></div></div>
+          <div class="layer figure-box depth" style="--z:-70"><div class="echo echo-gold" aria-hidden="true"></div></div>
+          <div class="layer figure-box" style="--z:-24" aria-hidden="true">
+            <div class="rings"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="layer figure-box figure" style="--z:0" data-figure>
+            <img src="assets/suhail.webp" width="1029" height="1256" alt="Suhail Chalil, wearing headphones and a black polo, smiling">
+            <span class="sheen" aria-hidden="true"></span>
+          </div>
+          <div class="layer name name-front" style="--z:90" aria-hidden="true"><span>Chalil</span></div>
+          <div class="layer chips" style="--z:150" aria-hidden="true">
+            <span class="chip c1">Product → production</span>
+            <span class="chip c2">Motion &amp; WebGL</span>
+            <span class="chip c3">Next.js · React · TypeScript</span>
+          </div>
+        </div>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Web developer &amp; creative technologist</p>
+        <h1 class="hero-title">I build websites that <em>move like films</em> and work like products.</h1>
+        <a class="link-arrow" href="#work">See the work <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-side">
+        <span>Portfolio — 2026</span>
+        <span class="scroll-cue"><i></i>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT: words light up as you read ============ -->
+  <section class="about" id="about" data-about>
+    <p class="label">( About )</p>
+    <p class="statement" data-words>I am Suhail. I take an idea from the first sketch to a live site: the product thinking, the design, the front end, the back end and the motion. I care about the details people feel — clear hierarchy, fast loading, good behaviour on phones, and movement that means something.</p>
+    <ul class="stats">
+      <li><b data-count="3">3</b><span>live sites, all built by hand</span></li>
+      <li><b data-count="20">20</b><span>invitation designs live in a real product</span></li>
+      <li><b data-count="23">23</b><span>floors that light up on The Opus</span></li>
+      <li><b data-count="0">0</b><span>animation libraries on this page</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ WORK: cards that stack as you scroll ============ -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work-head">
+      <p class="label">( Selected work )</p>
+      <h2 id="work-title" class="section-title">Three projects, <em>three ways to move.</em></h2>
+    </div>
+
+    <div class="stack" data-stack>
+
+      <article class="project" style="--tone:#c9a27a">
+        <div class="p-card">
+          <a class="p-media" href="https://www.invitobello.com/" target="_blank" rel="noopener" data-tilt data-cursor="Visit ↗">
+            <img src="assets/invito-home.webp" style="object-position:21% 50%" width="1440" height="900" loading="lazy" alt="The Invito Bello home page: “Your wedding, beautifully shared.” beside a bride holding a phone with an invitation on it">
+          </a>
+          <div class="p-info">
+            <div class="p-top"><span class="p-n">01</span><span class="p-kind">Live product · 2026</span></div>
+            <h3 class="p-title">Invito Bello</h3>
+            <p class="p-text">A premium digital-invitation product, designed and built from scratch. Couples pick a design, personalise it in a live studio, pay, and share one link that collects RSVPs and guest replies.</p>
+            <p class="p-role"><b>Role</b> Product, design, front end, back end and motion</p>
+            <ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>GSAP</li><li>Three.js</li><li>Supabase</li><li>Stripe</li></ul>
+            <div class="p-links">
+              <a class="btn" href="https://www.invitobello.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href="https://github.com/suhailchalil/invito-bello-case-study" target="_blank" rel="noopener">Case study</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" style="--tone:#8fb3ff">
+        <div class="p-card">
+          <a class="p-media" href="https://suhailchalil.github.io/the-opus-demo/" target="_blank" rel="noopener" data-tilt data-cursor="Live demo ↗">
+            <img src="assets/opus.webp" width="1672" height="941" loading="lazy" alt="The Opus in Dubai at night, its glass floors lit">
+            <video muted loop playsinline preload="none" data-src="assets/opus.mp4" aria-hidden="true"></video>
+          </a>
+          <div class="p-info">
+            <div class="p-top"><span class="p-n">02</span><span class="p-kind">Concept build · 2026</span></div>
+            <h3 class="p-title">The Opus, Dubai</h3>
+            <p class="p-text">A cinematic site for a Zaha Hadid tower. One hero walks you from the night facade into the lobby, then seven sky-blue pages each move their own way. Hover the building and its 23 floors light up; one opens a furnished residence plan.</p>
+            <p class="p-role"><b>Built with</b> HTML, CSS and JavaScript — no animation library</p>
+            <ul class="tags"><li>Scroll-scrubbed video</li><li>Interactive facade</li><li>Responsive</li></ul>
+            <div class="p-links">
+              <a class="btn" href="https://suhailchalil.github.io/the-opus-demo/" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" style="--tone:#d7b98a">
+        <div class="p-card">
+          <a class="p-media" href="https://suhailchalil.github.io/vael-hotel-demo/" target="_blank" rel="noopener" data-tilt data-cursor="Live demo ↗">
+            <img src="assets/vael.webp" width="1920" height="1080" loading="lazy" alt="Vael, a dark cliffside hotel above a black sand coast at dusk">
+            <video muted loop playsinline preload="none" data-src="assets/vael.mp4" aria-hidden="true"></video>
+          </a>
+          <div class="p-info">
+            <div class="p-top"><span class="p-n">03</span><span class="p-kind">Concept build · 2026</span></div>
+            <h3 class="p-title">Vael Coastal Hotel</h3>
+            <p class="p-text">A website for a dark cliffside hotel on a black sand coast, with a different scroll motion in every section: a pinned hero with a living card, a bento of count-up numbers, a sideways walk through the suites and an iris-open arrival.</p>
+            <p class="p-role"><b>Built with</b> HTML, CSS and JavaScript</p>
+            <ul class="tags"><li>Pinned scroll</li><li>Horizontal journey</li><li>Phone layout</li></ul>
+            <div class="p-links">
+              <a class="btn" href="https://suhailchalil.github.io/vael-hotel-demo/" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ DESIGNS: five Invito Bello designs on a turning rail ============ -->
+  <section class="designs" id="designs" data-designs aria-labelledby="designs-title">
+    <div class="designs-pin">
+      <div class="rail" data-rail>
+        <div class="designs-head">
+          <p class="label">( Invito Bello — the designs )</p>
+          <h2 id="designs-title" class="section-title">The newest designs, <em>each with its own opening.</em></h2>
+          <p class="designs-note">Every design is a live, mobile-first invitation. Open one to see it move.</p>
+        </div>
+        <a class="phone" href="https://www.invitobello.com/templates/blue-hour" target="_blank" rel="noopener" data-cursor="Open ↗">
+          <span class="phone-frame"><img src="assets/designs/blue-hour.webp" width="620" height="1399" loading="lazy" alt="Blue Hour invitation design"></span>
+          <span class="phone-cap"><b>Blue Hour</b><span>Sky blue and gold, through curtains in the clouds.</span><i>Wedding · New</i></span>
+        </a>
+        <a class="phone" href="https://www.invitobello.com/templates/rouge-majlis" target="_blank" rel="noopener" data-cursor="Open ↗">
+          <span class="phone-frame"><img src="assets/designs/rouge-majlis.webp" width="620" height="1399" loading="lazy" alt="Rouge Majlis invitation design"></span>
+          <span class="phone-cap"><b>Rouge Majlis</b><span>Crimson and gold, through ruby curtains and red roses.</span><i>Engagement</i></span>
+        </a>
+        <a class="phone" href="https://www.invitobello.com/templates/garden-reverie" target="_blank" rel="noopener" data-cursor="Open ↗">
+          <span class="phone-frame"><img src="assets/designs/garden-reverie.webp" width="620" height="1399" loading="lazy" alt="Garden Reverie invitation design"></span>
+          <span class="phone-cap"><b>Garden Reverie</b><span>A place at our table. A part of our story.</span><i>Engagement</i></span>
+        </a>
+        <a class="phone" href="https://www.invitobello.com/templates/sapphire" target="_blank" rel="noopener" data-cursor="Open ↗">
+          <span class="phone-frame"><img src="assets/designs/sapphire.webp" width="620" height="1399" loading="lazy" alt="Sapphire invitation design"></span>
+          <span class="phone-cap"><b>Sapphire</b><span>Midnight navy and gold, under a gold seal.</span><i>Wedding</i></span>
+        </a>
+        <a class="phone phone-more" href="https://www.invitobello.com/templates" target="_blank" rel="noopener" data-cursor="All ↗">
+          <span class="phone-frame"><span class="more-n">All</span><span class="more-t">See the whole collection</span></span>
+          <span class="phone-cap"><b>The full collection</b><span>invitobello.com/templates</span></span>
+        </a>
+      </div>
+      <div class="rail-progress" aria-hidden="true"><i data-rail-bar></i></div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT I DO ============ -->
+  <section class="skills" aria-labelledby="skills-title">
+    <div class="marquee" data-marquee data-dir="-1" aria-hidden="true">
+      <div class="marquee-row"><span>Next.js</span><span>React</span><span>TypeScript</span><span>GSAP</span><span>Three.js</span><span>WebGL</span><span>Supabase</span><span>Stripe</span><span>Razorpay</span><span>CSS</span><span>Git</span></div>
+    </div>
+    <div class="marquee alt" data-marquee data-dir="1" aria-hidden="true">
+      <div class="marquee-row"><span>Scroll stories</span><span>Product design</span><span>Motion</span><span>Mobile first</span><span>Fast loading</span><span>Payments</span><span>Auth</span><span>AI video</span></div>
+    </div>
+
+    <div class="services">
+      <p class="label">( What I do )</p>
+      <h2 id="skills-title" class="sr-only">What I do</h2>
+      <ol class="svc">
+        <li><span class="svc-n">01</span><b>Web development</b><span class="svc-d">Next.js, React and TypeScript sites and apps, from the database to the last hover state.</span></li>
+        <li><span class="svc-n">02</span><b>Cinematic front end</b><span class="svc-d">Scroll-driven stories, scrubbed video, WebGL and motion that stays smooth on a phone.</span></li>
+        <li><span class="svc-n">03</span><b>Product &amp; design</b><span class="svc-d">Turning an idea into screens, flows and a design system people can use.</span></li>
+        <li><span class="svc-n">04</span><b>Back end &amp; payments</b><span class="svc-d">Supabase, auth, Stripe and Razorpay checkout, email and the parts nobody sees.</span></li>
+        <li><span class="svc-n">05</span><b>AI automation &amp; video</b><span class="svc-d">Using AI tools to automate useful work and to make the imagery and film a site needs.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <p class="label">( Contact )</p>
+    <h2 id="contact-title" class="contact-title">Let’s build the <em>next one</em> together.</h2>
+    <div class="contact-row">
+      <a class="magnet" href="https://github.com/suhailchalil" target="_blank" rel="noopener" data-magnet data-cursor="GitHub ↗"><span>GitHub</span></a>
+      <ul class="contact-list">
+        <!-- Add your own details here before publishing, for example:
+        <li><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+        -->
+        <li><a href="https://github.com/suhailchalil" target="_blank" rel="noopener">github.com/suhailchalil</a></li>
+        <li><a href="https://www.invitobello.com/" target="_blank" rel="noopener">invitobello.com</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Suhail Chalil</span>
+  <span>Built by hand — HTML, CSS and JavaScript.</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="app.js" defer></script>
+<script src="dust.js" defer></script>
+</body>
+</html>
