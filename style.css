@@ -266,6 +266,7 @@ html.js:not(.still) .project:not(.in) .p-media img { scale: 1.18; }
 .contact-list { display: flex; flex-direction: column; gap: 14px; font-size: clamp(18px, 1.6vw, 26px); }
 .contact-list a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--ease), color .3s; padding-bottom: 3px; }
 .contact-list a:hover { background-size: 100% 1px; color: var(--gold); }
+.contact-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: clamp(40px, 7svh, 72px); padding-top: clamp(28px, 4svh, 40px); border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px var(--pad); border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
 .foot a:hover { color: var(--bone); }
