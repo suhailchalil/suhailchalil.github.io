@@ -3,6 +3,7 @@
    - When the page opens, the dust gathers into the photo, face first, and the sharp photo fades in.
    - Scrolling through the hero blows it back into dust (scrolling up rebuilds it).
    - With a mouse, the pointer pushes the grains aside like sand; they settle back.
+   - Even when nothing moves, a stream of gold grains keeps drifting off the hair and shoulder.
    If anything is missing (reduced motion, no canvas, an unreadable image) the plain photo stays. */
 (() => {
 'use strict';
@@ -30,6 +31,7 @@ figure.insertBefore(canvas, img);
 
 let CW = 0, CH = 0, scale = 1, STEP = 2, n = 0;
 let hx, hy, ox, oy, th, ph, cr, cg, cb, dx, dy, vx, vy, frameData, buf32;
+let isShed, sp, so, shedIdx;              // grains that drift off the photo all the time
 let dust = 1, introStart = 0, hover = 0, settled = true, blank = false, running = false, inView = true;
 const ptr = { x: -1e4, y: -1e4, cx: -1e4, cy: -1e4, over: false };
 
@@ -63,6 +65,8 @@ function build() {
   th = new Float32Array(n); ph = new Float32Array(n);
   cr = new Uint8Array(n); cg = new Uint8Array(n); cb = new Uint8Array(n);
   dx = new Float32Array(n); dy = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+  isShed = new Uint8Array(n); sp = new Float32Array(n); so = new Float32Array(n);
+  const shedList = [];
   const offX = ML * bw, offY = MT * bh;
   let i = 0;
   for (let y = 0; y < bh; y += STEP) for (let x = 0; x < bw; x += STEP) {
@@ -76,16 +80,25 @@ function build() {
     ox[i] = -(0.12 + r2 * .43 + (1 - fx) * .05) * bw;
     oy[i] = -(Math.random() * .3 + .02) * bh + (Math.random() - .5) * .12 * bh;
     ph[i] = Math.random() * Math.PI * 2;
+    // about one grain in six keeps drifting away, more from the hair and the back of the head
+    const fy = y / bh;
+    if (Math.random() < .05 + .17 * (1 - fx) + (fy < .45 ? .07 : 0)) {
+      isShed[i] = 1; shedList.push(i);
+      sp[i] = .11 + Math.random() * .17;     // one trip takes 3.5 to 9 seconds
+      so[i] = Math.random();
+    }
     i++;
   }
+  shedIdx = Uint32Array.from(shedList);
   frameData = ctx.createImageData(CW, CH);
   buf32 = new Uint32Array(frameData.data.buffer);
   blank = false;
   return true;
 }
 
-function draw(now) {
-  const t = now * .0011;
+/* onlyShed: the photo is sharp and still, so only the drifting grains need drawing */
+function draw(now, onlyShed) {
+  const t = now * .0011, sec = now * .001;
   const R = 95 * scale, R2 = R * R;
   const hovering = hover > .01;
   const physics = hovering || !settled;
@@ -93,7 +106,9 @@ function draw(now) {
   const mx = ptr.cx, my = ptr.cy;
   let moving = 0;
   buf32.fill(0);
-  for (let i = 0; i < n; i++) {
+  const count = onlyShed ? shedIdx.length : n;
+  for (let j = 0; j < count; j++) {
+    const i = onlyShed ? shedIdx[j] : j;
     let ddx = dx[i], ddy = dy[i];
     if (physics) {
       let a = vx[i], b = vy[i];
@@ -121,6 +136,14 @@ function draw(now) {
       if (alpha < 8) continue;
       glow = Math.min(1, e * 2.2);         // flying grains warm up like embers, so dark hair and cloth still show
       if (e > .6) size = s2;
+    } else if (isShed[i]) {
+      // a slow, endless drift up and to the left; the grain slips back under the photo and goes again
+      const e = (sec * sp[i] + so[i]) % 1, w = ph[i] + t;
+      x += ox[i] * .75 * e + Math.sin(w) * 12 * e;
+      y += oy[i] * .75 * e - 46 * scale * e + Math.cos(w * 1.3) * 8 * e;
+      alpha = (1 - e) * 255 | 0;
+      if (alpha < 8) continue;
+      glow = Math.min(1, .45 + e * 1.8);
     }
     if (physics) {                          // grains the pointer pushes catch the light too
       const off = (ddx < 0 ? -ddx : ddx) + (ddy < 0 ? -ddy : ddy);
@@ -170,12 +193,12 @@ function frame(now) {
     img.style.setProperty('--hr', (hover * 105).toFixed(1) + 'px');
   } else img.style.setProperty('--hr', '0px');
 
-  // nothing to draw when the photo is sharp and still, or the dust has all blown away
+  // nothing to draw once the dust has all blown away; while the photo is sharp, only the drifting grains
   const sharpAndStill = dust === 0 && hover === 0 && settled;
   const allBlownAway = dust >= 1 && hover === 0 && settled;
-  if (sharpAndStill || allBlownAway) {
+  if (allBlownAway) {
     if (!blank) { ctx.clearRect(0, 0, CW, CH); blank = true; }
-  } else draw(now);
+  } else draw(now, sharpAndStill);
 
   requestAnimationFrame(frame);
 }
